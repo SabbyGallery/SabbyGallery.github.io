@@ -62,25 +62,26 @@ module.exports = function(config) {
 			return item.data.date > dateThisMonth && item.data.date < dateNextMonth;
 		});
 
+		// Add in co-working and table flip events into the current month so they can be shown in the calendar
+		// TODO check year matches as well as month so we don't pick a matching month from a past year - perhaps can use getFilteredByGlob for this?
 		var currentMonthObject = collection.getFilteredByTag('months').filter((monthItem) => parseInt(monthItem.fileSlug,10) === (currentMonth+1));
-		for(var i = 0; i < currentMonthObject[0].data.openingHours.length; i++)
-		{
-			var openingHours = {};
-			openingHours.data = {};
-			openingHours.data.title = "Opening Hours";
-			openingHours.data.link = "/events/opening-hours/";
-			openingHours.data.date = new Date(`2026-${currentMonth+1}-${String(currentMonthObject[0].data.openingHours[i]).padStart(2,'0')}T12:00:00+11:00`);
-			eventList.push(openingHours);
-		}
+		if(currentMonthObject.length > 0)
+		{// make sure current month object exists so we don't break the build if it's not present
+			const pathSections = currentMonthObject[0].filePathStem.split('/');
+			const year = pathSections[2];
+			for(var i = 0; i < currentMonthObject[0].data.openingHours.length; i++)
+			{
+				var openingHours = { data: {title: "Opening Hours", link: "/events/opening-hours/"}};
+				openingHours.data.date = new Date(`${year}-${String(currentMonth+1).padStart(2,'0')}-${String(currentMonthObject[0].data.openingHours[i]).padStart(2,'0')}T12:00:00+11:00`);
+				eventList.push(openingHours);
+			}
 
-		for(var i = 0; i < currentMonthObject[0].data.tableFlip.length; i++)
-		{
-			var tableFlip = {};
-			tableFlip.data = {};
-			tableFlip.data.title = "Table Flip";
-			tableFlip.data.link = "/events/tableflip/";
-			tableFlip.data.date = new Date(`2026-${currentMonth+1}-${String(currentMonthObject[0].data.tableFlip[i]).padStart(2,'0')}T18:00:00+11:00`);
-			eventList.push(tableFlip);
+			for(var i = 0; i < currentMonthObject[0].data.tableFlip.length; i++)
+			{
+				var tableFlip = { data: {title: "Table Flip", link: "/events/tableflip/"}};
+				tableFlip.data.date = new Date(`${year}-${String(currentMonth+1).padStart(2,'0')}-${String(currentMonthObject[0].data.tableFlip[i]).padStart(2,'0')}T18:00:00+11:00`);
+				eventList.push(tableFlip);
+			}
 		}
 		return eventList;
 	});
@@ -98,24 +99,23 @@ module.exports = function(config) {
 		});
 
 		var nextMonthObject = collection.getFilteredByTag('months').filter((monthItem) => parseInt(monthItem.fileSlug,10) === (nextMonth+1));
-		for(var i = 0; i < nextMonthObject[0].data.openingHours.length; i++)
-		{
-			var openingHours = {};
-			openingHours.data = {};
-			openingHours.data.title = "Opening Hours";
-			openingHours.data.link = "/events/opening-hours/";
-			openingHours.data.date = new Date(`2026-${nextMonth+1}-${String(nextMonthObject[0].data.openingHours[i]).padStart(2,'0')}T12:00:00+11:00`);
-			eventList.push(openingHours);
-		}
+		if(nextMonthObject.length > 0)
+		{// make sure next month object exists so we don't break the build if it's not present
+			const pathSections = nextMonthObject[0].filePathStem.split('/');
+			const year = pathSections[2];
+			for(var i = 0; i < nextMonthObject[0].data.openingHours.length; i++)
+			{
+				var openingHours = { data: {title: "Opening Hours", link: "/events/opening-hours/"}};
+				openingHours.data.date = new Date(`${year}-${String(nextMonth+1).padStart(2,'0')}-${String(nextMonthObject[0].data.openingHours[i]).padStart(2,'0')}T12:00:00+11:00`);
+				eventList.push(openingHours);
+			}
 
-		for(var i = 0; i < nextMonthObject[0].data.tableFlip.length; i++)
-		{
-			var tableFlip = {};
-			tableFlip.data = {};
-			tableFlip.data.title = "Table Flip";
-			tableFlip.data.link = "/events/tableflip/";
-			tableFlip.data.date = new Date(`2026-${nextMonth+1}-${String(nextMonthObject[0].data.tableFlip[i]).padStart(2,'0')}T18:00:00+11:00`);
-			eventList.push(tableFlip);
+			for(var i = 0; i < nextMonthObject[0].data.tableFlip.length; i++)
+			{
+				var tableFlip = { data: {title: "Table Flip", link: "/events/tableflip/"}};
+				tableFlip.data.date = new Date(`${year}-${String(nextMonth+1).padStart(2,'0')}-${String(nextMonthObject[0].data.tableFlip[i]).padStart(2,'0')}T18:00:00+11:00`);
+				eventList.push(tableFlip);
+			}
 		}
 		return eventList;
 	});
