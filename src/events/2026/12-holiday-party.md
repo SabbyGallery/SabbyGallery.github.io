@@ -1,16 +1,21 @@
 ---
-title: Teledog's First Birthday Party & Holiday Bash
-date: 2026-12-19T17:00:00+11:00
-time: 5pm till late
+title: Sabby Holiday Party
+date: 2026-12-20T18:00:00+11:00
+time: 6pm till late
 tags: [party]
-blurb: "End the year in style!"
-calendarOnly: true
+blurb: "Potluck! Friends! Holiday spirit(?)"
+poster: HolidayParty-Dec2026.jpg
+tickets: https://events.humanitix.com/sabby-holiday-party
 ---
 
-*Full details coming soon*
+It's the Sabby Holiday party!
 
-To celebrate the first year of Sabby as a cooperative and wrap up 2026 we're throwing a little end of year party.
+Round out the year with friends at this non-denominational holiday spectacular. We've pulled out all the stops to end the year with a bang.
 
-This will also be Teledog's first birthday party. Teledog is a little older than that but this is the first time we're celebrating her birthday.
+... it's a potluck. Woah!
 
-There will likely be a barbeque on the 60L building rooftop and other festivities!
+We'll be celebrating the first year of Sabby as a cooperative and wrapping up 2026 with a little end of year party.
+
+Poster by [Audrey](https://www.instagram.com/odd_remarks/).
+
+<sub><sup>This will also be Teledog's first birthday party. Teledog is a little older than that but this is the first time we're celebrating her birthday.</sub></sup>
