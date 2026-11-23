@@ -81,6 +81,19 @@
 .day-active {
 }
 
+.day-active-open {
+	background-color: #dedeb9;
+	border-bottom: 1px dotted #bdcb99;
+	border-right: 1px dotted #bdcb99;
+}
+
+.day-active-closed {
+	background-color: #ffc7b3;
+	border-bottom: 1px dotted #ff8d7d;
+	border-right: 1px dotted #ff8d7d;
+}
+
+/*
 .day-active:nth-child(1),
 .day-active:nth-child(2), 
 .day-active:nth-child(3),
@@ -89,7 +102,7 @@
 	border-bottom: 1px dotted #bdcb99;
 	border-right: 1px dotted #bdcb99;
 }
-/*
+
 .day-active:nth-child(5) {
 	background-color: #ffc7b3;
 	border-bottom: 1px dotted #ff8d7d;

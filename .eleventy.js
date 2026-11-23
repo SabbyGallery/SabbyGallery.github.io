@@ -52,6 +52,7 @@ module.exports = function(config) {
 
 	config.addCollection('thisMonth', (collection) => {
 		const currentMonth = current.getMonth();
+		const year = current.getFullYear();
 		var eventList = collection.getFilteredByTag('events').filter((item) => {
 			if (!item.data.date) return false;
 
@@ -63,12 +64,9 @@ module.exports = function(config) {
 		});
 
 		// Add in co-working and table flip events into the current month so they can be shown in the calendar
-		// TODO check year matches as well as month so we don't pick a matching month from a past year - perhaps can use getFilteredByGlob for this?
-		var currentMonthObject = collection.getFilteredByTag('months').filter((monthItem) => parseInt(monthItem.fileSlug,10) === (currentMonth+1));
+		var currentMonthObject = collection.getFilteredByGlob(`src/months/${year}/${currentMonth+1}.md`);
 		if(currentMonthObject.length > 0)
 		{// make sure current month object exists so we don't break the build if it's not present
-			const pathSections = currentMonthObject[0].filePathStem.split('/');
-			const year = pathSections[2];
 			for(var i = 0; i < currentMonthObject[0].data.openingHours.length; i++)
 			{
 				var openingHours = { data: {title: "Opening Hours", link: "/events/opening-hours/"}};
@@ -88,6 +86,7 @@ module.exports = function(config) {
 
 	config.addCollection('nextMonth', (collection) => {
 		const nextMonth = dateNextMonth.getMonth();
+		const year = dateNextMonth.getFullYear();
 		var eventList = collection.getFilteredByTag('events').filter((item) => {
 			if (!item.data.date) return false;
 
@@ -98,11 +97,9 @@ module.exports = function(config) {
 			return item.data.date > dateNextMonth;
 		});
 
-		var nextMonthObject = collection.getFilteredByTag('months').filter((monthItem) => parseInt(monthItem.fileSlug,10) === (nextMonth+1));
+		var nextMonthObject = collection.getFilteredByGlob(`src/months/${year}/${nextMonth+1}.md`);
 		if(nextMonthObject.length > 0)
 		{// make sure next month object exists so we don't break the build if it's not present
-			const pathSections = nextMonthObject[0].filePathStem.split('/');
-			const year = pathSections[2];
 			for(var i = 0; i < nextMonthObject[0].data.openingHours.length; i++)
 			{
 				var openingHours = { data: {title: "Opening Hours", link: "/events/opening-hours/"}};
@@ -120,6 +117,39 @@ module.exports = function(config) {
 		return eventList;
 	});
 
+	config.addCollection('thisMonthDayStates', (collection) => {
+		const currentMonth = current.getMonth();
+		var currMonthDateStates = {};
+		var currentMonthObject = collection.getFilteredByGlob(`src/months/${current.getFullYear()}/${currentMonth+1}.md`);
+		if(currentMonthObject.length > 0)
+		{
+			for(var i = 0; i < currentMonthObject[0].data.openingHours.length; i++)
+				currMonthDateStates[currentMonthObject[0].data.openingHours[i]] = true;
+			if(currentMonthObject[0].data.closed)
+			{
+				for(var i = 0; i < currentMonthObject[0].data.closed.length; i++)
+					currMonthDateStates[currentMonthObject[0].data.closed[i]] = false;
+			}
+		}
+		return currMonthDateStates;
+	});
+
+	config.addCollection('nextMonthDayStates', (collection) => {
+		const nextMonth = dateNextMonth.getMonth();
+		var nextMonthDateStates = {};
+		var nextMonthObject = collection.getFilteredByGlob(`src/months/${dateNextMonth.getFullYear()}/${nextMonth+1}.md`);
+		if(nextMonthObject.length > 0)
+		{
+			for(var i = 0; i < nextMonthObject[0].data.openingHours.length; i++)
+				nextMonthDateStates[nextMonthObject[0].data.openingHours[i]] = true;
+			if(nextMonthObject[0].data.closed)
+			{
+				for(var i = 0; i < nextMonthObject[0].data.closed.length; i++)
+					nextMonthDateStates[nextMonthObject[0].data.closed[i]] = false;
+			}
+		}
+		return nextMonthDateStates;
+	});
 
 	config.addCollection("past", (collection) => {
 		return collection.getFilteredByTag('events').filter((item) => {
