@@ -19,20 +19,27 @@ permalink: /past-events/
 
 	<p>These are all the events that ran at Sabby... so far!</p>
 
+	<p>We're up to {{ collections.past.length }} events!</p>
+
 	<h2>Year Index</h2>
 	<ul>
 	{%- for year in collections.pastByYear -%}
-		<li><a href="#{{year[0]}}">{{year[0]}}</a></li>
+		<li><a href="#{{year[0]}}">{{year[0]}}</a> - {{year[1].length}} event{% if year[1].length > 1 %}s{%- endif -%}</li>
 	{%- endfor -%}
 	</ul>
 
 	{% for year in collections.pastByYear %}
 	<h2 id="{{year[0]}}">{{year[0]}}</h2>
-	<p>{{year[1].length}} events.</p>
+	<p>{{year[1].length}} event{% if year[1].length > 1 %}s{%- endif -%}.</p>
+		{% for yearObject in collections.years %}
+			{% if yearObject.fileSlug  == year[0] %}
+				{{ yearObject.content | safe}}
+			{%- endif -%}
+		{%- endfor -%}
 	<ul class="event-list">
 	{%- for event in year[1] -%}
 		<li> <a href="{{event.url}}">
-		<img class="poster-thumb" src="/img/posters/{{ event.data.poster }}"></img></a>
+		<img class="poster-thumb" src="/img/posters/{{ event.data.poster or "MysteryEventTall.jpg" }}"></img></a>
 		</li>
 	{%- endfor -%}
 	</ul>
