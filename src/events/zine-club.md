@@ -4,7 +4,7 @@ blurb: "Craft zines and share them!"
 poster: ZineClub.jpg
 tickets: https://events.humanitix.com/zine-club
 recurring: true
-order: 4
+order: 5
 ---
 
 A meetup for making, sharing and discussing zines!

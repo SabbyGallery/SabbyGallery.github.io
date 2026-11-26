@@ -3,7 +3,7 @@ title: Operations Meetings
 blurb: "Help discuss Sabby operations & future plans!"
 poster: OperationsMeeting.jpg
 recurring: true
-order: 5
+order: 6
 ---
 
 Once a month we get together to discuss Sabby operations and future plans!
