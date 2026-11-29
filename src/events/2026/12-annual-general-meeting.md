@@ -1,6 +1,6 @@
 ---
 title: Annual General Meeting
-date: 2026-12-12T14:00:00+11:00
+date: 2026-12-12T13:00:00+11:00
 time: 1PM
 tags: [meeting]
 blurb: "Sabby Co-op’s second Annual General Meeting!"
