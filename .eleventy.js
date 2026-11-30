@@ -153,7 +153,7 @@ module.exports = function(config) {
 
 	config.addCollection("past", (collection) => {
 		return collection.getFilteredByTag('events').filter((item) => {
-			return item.data.date < current;
+			return item.data.date < current && item.data.calendarOnly != true;
 		});
 	});
 
