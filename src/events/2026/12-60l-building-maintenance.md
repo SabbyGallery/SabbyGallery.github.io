@@ -1,7 +1,7 @@
 ---
 title: 60L Building Maintenance
 date: 2026-12-29T09:00:00+11:00
-time: 1PM
+time: All Day
 tags: [maintenance]
 blurb: The floor is lava (wet)!"
 calendarOnly: true

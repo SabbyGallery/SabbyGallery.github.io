@@ -267,6 +267,28 @@ module.exports = function(config) {
 	// -------------------------------------------------------------------- //
 	// CALENDAR BUSINESS
 
+	config.addNunjucksGlobal('isSameDay', (dateObj, year, month, day, timeZone = sabbyTimezone) => {
+		// map timezone to gmt offset
+		const parts = new Intl.DateTimeFormat("en-AU", {
+			timeZone: timeZone,
+			timeZoneName: "longOffset",
+		}).formatToParts(dateObj);
+		const offsetText = parts.find((p) => p.type === "timeZoneName")?.value ?? "";
+		const match = offsetText.match(/GMT([+-])(\d{2}):(\d{2})/);
+		const hours = Number(match[2]);
+		const minutes = Number(match[3]);
+		
+		// compare dateObject to calendar date returning true if same
+		const calendarDate = new Date(`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}T11:00:00${match[1]}${hours}:${String(minutes).padStart(2,'0')}`);
+		const formatter = new Intl.DateTimeFormat('en-CA', {
+			timeZone,
+			year: 'numeric',
+			month: '2-digit',
+			day: '2-digit',
+		});
+		return formatter.format(dateObj) === formatter.format(calendarDate);
+	});
+
 	config.addNunjucksGlobal("getDate", (dateObj) => dateObj.getDate());
 	config.addNunjucksGlobal("getMonth", (dateObj) => dateObj.getMonth());
 
@@ -275,6 +297,7 @@ module.exports = function(config) {
 	const currentYear = now.getFullYear();
 	const currentMonth = now.getMonth();
 	const nextMonth = new Date(currentYear, currentMonth + 1, 1).getMonth();
+	const nextYear =  new Date(currentYear, currentMonth + 1, 1).getFullYear();
 
 	// Collect data for *this month* and *next month*
 	const prevMonthLastDate = new Date(currentYear, currentMonth, 0).getDate();
@@ -301,6 +324,8 @@ module.exports = function(config) {
 	const currMonthName = `${monthNames[currentMonth]} ${dateThisMonth.getYear() + 1900}`;
 	const nextMonthName = `${monthNames[nextMonth]} ${dateNextMonth.getYear() + 1900}`;
 
+	config.addNunjucksGlobal('currYear', currentYear);
+	config.addNunjucksGlobal('nextYear', nextYear);
 	config.addNunjucksGlobal('currMonthName', currMonthName);
 	config.addNunjucksGlobal('nextMonthName', nextMonthName);
 	config.addNunjucksGlobal('currMonth',      currentMonth);

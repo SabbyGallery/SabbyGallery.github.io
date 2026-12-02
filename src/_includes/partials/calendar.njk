@@ -28,7 +28,7 @@
 							<td class="day-active {{ 'day-active-open' if collections.thisMonthDayStates[day] == true }} {{ 'day-active-closed' if collections.thisMonthDayStates[day] == false }}">{{- day -}}
 							{%- for event in collections.thisMonth -%}
 								{%- if getMonth(event.data.date) == currMonth -%}
-									{%- if getDate(event.data.date) == day -%}
+									{%- if isSameDay(event.data.date, currYear, (currMonth+1), day) -%}
 										<div class="calendar-link">
 											<span>{{ event.data.date | readableTime }} &nbsp;</span>
 										{%- if event.data.link == null -%}
@@ -85,7 +85,7 @@
 							<td class="day-active {{ 'day-active-open' if collections.nextMonthDayStates[day] == true }} {{ 'day-active-closed' if collections.nextMonthDayStates[day] == false }}">{{- day -}}
 							{%- for event in collections.nextMonth -%}
 								{%- if getMonth(event.data.date) == nextMonth -%}
-									{%- if getDate(event.data.date) == day -%}
+									{%- if isSameDay(event.data.date, nextYear, (nextMonth+1), day) -%}
 										<div class="calendar-link">
 											<span>{{ event.data.date | readableTime }} &nbsp;</span>
 										{%- if event.data.link == null -%}
