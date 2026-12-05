@@ -40,6 +40,9 @@ No. Obviously, a big part of Game-A-Week is to try to make something every week.
 ❓ **WHO CAN PARTICIPATE?** ❓ 
 Anyone! Game-A-Week is run by volunteers and is completely free. You do not need to be a [Sabby member](/join/) to participate.
 
+⚠️ **INFO DOCUMENT** ⚠️ 
+More detailed information and theme resources can be found in the [GAW 2027 Info Document](https://docs.google.com/document/d/1Wu1-BCEJMI5VW0epzCkefS_MXfV_J217cmZ5Hb825k0/edit?usp=sharing).
+
 ✨ **BACKGROUND READING AND VIEWING** ✨ 
 [“How to Prototype a Game in Under 7 Days”](https://www.gamedeveloper.com/disciplines/how-to-prototype-a-game-in-under-7-days) (2005) by Kyle Gray, Kyle Gabler, Shalin Shodhan, Matt Kucic
 
@@ -51,4 +54,4 @@ Anyone! Game-A-Week is run by volunteers and is completely free. You do not need
 
 Hosted by [Stella](https://bsky.app/profile/caterwauling.bsky.social).
 
-Poster by [Stella](https://bsky.app/profile/caterwauling.bsky.social).
+Poster by [Stella](https://bsky.app/profile/caterwauling.bsky.social) featuring the The Pillars of Creation, taken by the Hubble Space Telescope in 1995.
