@@ -1,12 +1,10 @@
 ---
-title: Open Meeting
-date: 2026-08-08
+title: August Open Meeting
+date: 2026-08-08T13:30:00+11:00
 time: 1:30PM
 tags: [meeting]
 blurb: "Help discuss Sabby plans!"
-calendarOnly: true
+poster: OpenMeeting-Aug2026.jpg
 ---
-
-*Currently planned August date! Full details coming soon!*
 
 Help discuss upcoming Sabby plans and priorities.
