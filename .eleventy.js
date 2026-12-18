@@ -267,6 +267,16 @@ module.exports = function(config) {
 	// -------------------------------------------------------------------- //
 	// CALENDAR BUSINESS
 
+	config.addNunjucksGlobal('isOpen', () => {
+		const today = new Date();
+		const date2026Break = new Date(`2026-12-21T09:00:00+11:00`);
+		const date2027Return = new Date(`2027-01-08T09:00:00+11:00`);
+		if(today < date2026Break || today > date2027Return)
+			return true;
+		else
+			return false;
+	});
+
 	config.addNunjucksGlobal('isSameDay', (dateObj, year, month, day, timeZone = sabbyTimezone) => {
 		// map timezone to gmt offset
 		const parts = new Intl.DateTimeFormat("en-AU", {
